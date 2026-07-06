@@ -8,17 +8,17 @@ export const navItems = [
 
 export const ctaLinks = {
   resume: {
-    href: "/documents/resume.pdf",
+    href: "/download/resume",
     available: true,
     downloadName: "Байдин Константин - Резюме.pdf",
   },
   portfolio: {
-    href: "/documents/portfolio.pdf",
+    href: "/download/portfolio",
     download: true,
     downloadName: "Байдин Константин - Executive Portfolio.pdf",
   },
   confirmedResults: {
-    href: "/documents/confirmed-results.pdf",
+    href: "/download/confirmed-results",
     download: true,
     downloadName: "Байдин Константин - Подтвержденные результаты.pdf",
   },
