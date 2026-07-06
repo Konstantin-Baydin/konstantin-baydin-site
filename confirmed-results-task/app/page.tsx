@@ -89,6 +89,18 @@ export default function Page() {
         </div>
       </section>
 
+      <section id="materials" className="section-spacing pt-0">
+        <div className="section-shell">
+          <SectionTitle
+            eyebrow="Материалы"
+            title="Документы, которые можно открыть отдельно"
+          />
+          <div className="mt-10">
+            <MaterialsBlock items={materials} />
+          </div>
+        </div>
+      </section>
+
       <section id="system" className="section-spacing pt-0">
         <div className="section-shell">
           <SectionTitle
@@ -126,18 +138,6 @@ export default function Page() {
           />
           <div className="mt-10">
             <LegacyBlock items={legacyBlock.items} />
-          </div>
-        </div>
-      </section>
-
-      <section id="materials" className="section-spacing pt-0">
-        <div className="section-shell">
-          <SectionTitle
-            eyebrow="Материалы"
-            title="Документы, которые можно открыть отдельно"
-          />
-          <div className="mt-10">
-            <MaterialsBlock items={materials} />
           </div>
         </div>
       </section>

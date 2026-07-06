@@ -15,20 +15,15 @@ export function Hero({ metrics }: { metrics: HeroMetric[] }) {
     <section id="hero" className="section-shell pt-32 md:pt-36">
       <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div>
-          <p className="eyebrow mb-5">Executive Personal Website</p>
           <h1 className="max-w-[11ch] text-[3rem] font-semibold leading-[0.96] text-ink md:max-w-[10ch] md:text-[4.6rem]">
             Константин Байдин
           </h1>
           <p className="mt-6 max-w-[18ch] text-2xl font-medium leading-tight text-ink md:text-3xl">
             Руководитель коммерческого направления
           </p>
-          <p className="mt-5 max-w-[30rem] text-lg leading-8 text-muted md:text-xl">
+          <p className="mt-6 max-w-[30rem] text-lg leading-8 text-muted md:text-xl">
             Строю управляемые коммерческие системы через аналитику, развитие
             команды и процессы, которые делают рост выручки прогнозируемым.
-          </p>
-          <p className="mt-5 max-w-[34rem] text-base leading-7 text-muted md:text-lg">
-            В фокусе: рост оборота на +18%, дополнительная выручка +7 млн ₽ в
-            месяц и масштабирование команды с 5 до 10 менеджеров.
           </p>
           <div className="mt-8 grid gap-3 sm:flex">
             <Button
@@ -72,7 +67,7 @@ export function Hero({ metrics }: { metrics: HeroMetric[] }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="surface-card mt-4 grid gap-4 p-5 sm:grid-cols-2"
+            className="surface-card mt-4 grid gap-4 p-5 md:grid-cols-3"
           >
             {metrics.map((metric) => (
               <div key={metric.label} className="min-w-0">
