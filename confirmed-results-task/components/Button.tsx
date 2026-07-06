@@ -9,7 +9,7 @@ type ButtonProps = {
   variant?: "primary" | "secondary";
   fullWidth?: boolean;
   disabled?: boolean;
-  download?: boolean;
+  download?: boolean | string;
 };
 
 export function Button({
@@ -38,7 +38,7 @@ export function Button({
       <a
         href={href}
         className={className}
-        download={download ? true : undefined}
+        download={download || undefined}
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noreferrer" : undefined}
         aria-disabled={disabled}

@@ -7,7 +7,7 @@ type Item = {
   cta: string;
   href: string;
   disabled?: boolean;
-  download?: boolean;
+  download?: boolean | string;
 };
 
 export function MaterialsBlock({ items }: { items: Item[] }) {

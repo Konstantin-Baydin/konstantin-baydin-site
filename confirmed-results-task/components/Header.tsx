@@ -53,7 +53,7 @@ export function Header({ navItems }: { navItems: NavItem[] }) {
             href={ctaLinks.resume.href}
             variant="secondary"
             disabled={!ctaLinks.resume.available}
-            download
+            download={ctaLinks.resume.downloadName}
           >
             Скачать резюме
           </Button>
@@ -93,7 +93,7 @@ export function Header({ navItems }: { navItems: NavItem[] }) {
                 variant="secondary"
                 fullWidth
                 disabled={!ctaLinks.resume.available}
-                download
+                download={ctaLinks.resume.downloadName}
               >
                 Скачать резюме
               </Button>

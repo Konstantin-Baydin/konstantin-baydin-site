@@ -30,7 +30,7 @@ export function Hero({ metrics }: { metrics: HeroMetric[] }) {
               href={ctaLinks.resume.href}
               fullWidth
               disabled={!ctaLinks.resume.available}
-              download
+              download={ctaLinks.resume.downloadName}
             >
               Скачать резюме
             </Button>
@@ -38,7 +38,7 @@ export function Hero({ metrics }: { metrics: HeroMetric[] }) {
               href={ctaLinks.portfolio.href}
               variant="secondary"
               fullWidth
-              download={ctaLinks.portfolio.download}
+              download={ctaLinks.portfolio.downloadName}
             >
               Смотреть портфолио
             </Button>

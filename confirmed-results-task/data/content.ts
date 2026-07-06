@@ -10,14 +10,17 @@ export const ctaLinks = {
   resume: {
     href: "/documents/resume.pdf",
     available: true,
+    downloadName: "Байдин Константин - Резюме.pdf",
   },
   portfolio: {
     href: "/documents/portfolio.pdf",
     download: true,
+    downloadName: "Байдин Константин - Executive Portfolio.pdf",
   },
   confirmedResults: {
     href: "/documents/confirmed-results.pdf",
     download: true,
+    downloadName: "Байдин Константин - Подтвержденные результаты.pdf",
   },
 } as const;
 
@@ -210,20 +213,21 @@ export const materials = [
     cta: "Скачать PDF",
     href: ctaLinks.resume.href,
     disabled: !ctaLinks.resume.available,
+    download: ctaLinks.resume.downloadName,
   },
   {
     title: "Executive Portfolio",
     text: "Подробная презентация с управленческой системой и кейсами.",
     cta: "Скачать PDF",
     href: ctaLinks.portfolio.href,
-    download: ctaLinks.portfolio.download,
+    download: ctaLinks.portfolio.downloadName,
   },
   {
     title: "Подтвержденные результаты",
     text: "Одностраничный документ с ключевыми кейсами.",
     cta: "Скачать PDF",
     href: ctaLinks.confirmedResults.href,
-    download: ctaLinks.confirmedResults.download,
+    download: ctaLinks.confirmedResults.downloadName,
   },
 ];
 
