@@ -26,7 +26,9 @@ export function ContactBlock({ contacts }: { contacts: ContactData }) {
           <div className="rounded-3xl border border-line p-4">
             <Mail className="mb-3 h-5 w-5 text-accent" />
             <p className="text-sm font-semibold text-ink">Email</p>
-            <p className="mt-1 break-all">{contacts.email}</p>
+            <p className="mt-1 whitespace-nowrap text-[15px] md:text-sm">
+              {contacts.email}
+            </p>
           </div>
           <div className="rounded-3xl border border-line p-4">
             <MessageCircle className="mb-3 h-5 w-5 text-accent" />
