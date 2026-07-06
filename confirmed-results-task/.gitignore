@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+.env
+.env.local
+.DS_Store
+executive-resume-v2/tmp
+*.inspect.ndjson
+executive-resume-v2/output/konstantin-baydin-executive-resume-v2
