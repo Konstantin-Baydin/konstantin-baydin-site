@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { cardHover, executiveEase, fadeUp } from "@/lib/motion";
 
 type Item = {
   period: string;
@@ -15,10 +16,11 @@ export function Timeline90Days({ items }: { items: Item[] }) {
       {items.map((item, index) => (
         <motion.article
           key={item.period}
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.35, delay: index * 0.06 }}
+          initial={fadeUp.initial}
+          whileInView={fadeUp.whileInView}
+          viewport={fadeUp.viewport}
+          transition={{ duration: 0.45, delay: index * 0.06, ease: executiveEase }}
+          whileHover={cardHover}
           className="surface-card h-full p-6 md:p-7"
         >
           <p className="text-sm font-semibold text-accent">{item.period}</p>

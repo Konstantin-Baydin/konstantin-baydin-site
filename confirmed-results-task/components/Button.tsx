@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { executiveEase } from "@/lib/motion";
 
 type ButtonProps = {
   href: string;
@@ -21,26 +22,28 @@ export function Button({
   download = false,
 }: ButtonProps) {
   const className = cn(
-    "inline-flex min-h-12 items-center justify-center rounded-2xl px-5 text-sm font-semibold transition-colors",
+    "inline-flex min-h-12 items-center justify-center rounded-button px-5 text-sm font-semibold transition-all duration-250 ease-executive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-page",
     fullWidth && "w-full",
     disabled && "pointer-events-none opacity-50",
     variant === "primary"
-      ? "bg-accent text-white shadow-[0_12px_24px_rgba(37,99,235,0.18)] hover:bg-blue-700"
+      ? "bg-accent text-white shadow-accent hover:bg-blue-700"
       : "border border-line bg-white text-ink hover:bg-slate-50",
   );
   const isExternal = href.startsWith("http") || href.startsWith("mailto:");
+  const shouldOpenNewTab = isExternal || Boolean(download);
 
   return (
     <motion.div
       whileHover={disabled ? undefined : { y: -1 }}
       whileTap={disabled ? undefined : { scale: 0.99 }}
+      transition={{ duration: 0.2, ease: executiveEase }}
     >
       <a
         href={href}
         className={className}
         download={download || undefined}
-        target={isExternal ? "_blank" : undefined}
-        rel={isExternal ? "noreferrer" : undefined}
+        target={shouldOpenNewTab ? "_blank" : undefined}
+        rel={shouldOpenNewTab ? "noopener noreferrer" : undefined}
         aria-disabled={disabled}
         onClick={(event) => {
           if (disabled) {

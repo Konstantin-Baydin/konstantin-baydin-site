@@ -23,6 +23,7 @@ import { MaterialsBlock } from "@/components/MaterialsBlock";
 import { ContactBlock } from "@/components/ContactBlock";
 import { TeamGrowthBlock } from "@/components/TeamGrowthBlock";
 import { LegacyBlock } from "@/components/LegacyBlock";
+import { Section } from "@/components/Section";
 
 export default function Page() {
   return (
@@ -30,8 +31,7 @@ export default function Page() {
       <Header navItems={navItems} />
       <Hero metrics={heroMetrics} />
 
-      <section className="section-spacing">
-        <div className="section-shell">
+      <Section>
           <SectionTitle
             eyebrow="Ключевые результаты"
             title="Результаты, которые считываются сразу"
@@ -42,11 +42,9 @@ export default function Page() {
               <MetricCard key={metric.title} {...metric} />
             ))}
           </div>
-        </div>
-      </section>
+      </Section>
 
-      <section id="team-growth" className="section-spacing pt-0">
-        <div className="section-shell">
+      <Section id="team-growth" spacing="tight">
           <SectionTitle
             eyebrow="Развитие команды"
             title={teamGrowth.title}
@@ -58,11 +56,9 @@ export default function Page() {
               takeaway={teamGrowth.takeaway}
             />
           </div>
-        </div>
-      </section>
+      </Section>
 
-      <section id="focus" className="section-spacing pt-0">
-        <div className="section-shell">
+      <Section id="focus" spacing="tight">
           <SectionTitle
             eyebrow="Мой управленческий фокус"
             title="Система строится через четыре опорных направления"
@@ -72,11 +68,9 @@ export default function Page() {
               <FocusCard key={item.title} {...item} />
             ))}
           </div>
-        </div>
-      </section>
+      </Section>
 
-      <section id="cases" className="section-spacing pt-0">
-        <div className="section-shell">
+      <Section id="cases" spacing="tight">
           <SectionTitle
             eyebrow="Ключевые кейсы"
             title="Четыре кейса, которые подтверждают управленческую логику"
@@ -86,11 +80,9 @@ export default function Page() {
               <CaseCard key={item.title} {...item} />
             ))}
           </div>
-        </div>
-      </section>
+      </Section>
 
-      <section id="materials" className="section-spacing pt-0">
-        <div className="section-shell">
+      <Section id="materials" spacing="tight">
           <SectionTitle
             eyebrow="Материалы"
             title="Документы, которые можно открыть отдельно"
@@ -98,11 +90,9 @@ export default function Page() {
           <div className="mt-10">
             <MaterialsBlock items={materials} />
           </div>
-        </div>
-      </section>
+      </Section>
 
-      <section id="system" className="section-spacing pt-0">
-        <div className="section-shell">
+      <Section id="system" spacing="tight">
           <SectionTitle
             eyebrow="Моя система управления"
             title="Рост выручки появляется как результат управляемой цепочки"
@@ -114,11 +104,9 @@ export default function Page() {
               peopleTrack={system.peopleTrack}
             />
           </div>
-        </div>
-      </section>
+      </Section>
 
-      <section id="first-90-days" className="section-spacing pt-0">
-        <div className="section-shell">
+      <Section id="first-90-days" spacing="tight">
           <SectionTitle
             eyebrow="Первые 90 дней"
             title="Первый квартал нужен, чтобы диагностировать систему и запустить измеримые изменения"
@@ -126,11 +114,9 @@ export default function Page() {
           <div className="mt-10">
             <Timeline90Days items={timeline} />
           </div>
-        </div>
-      </section>
+      </Section>
 
-      <section id="legacy" className="section-spacing pt-0">
-        <div className="section-shell">
+      <Section id="legacy" spacing="tight">
           <SectionTitle
             eyebrow="После внедрения"
             title={legacyBlock.title}
@@ -139,14 +125,11 @@ export default function Page() {
           <div className="mt-10">
             <LegacyBlock items={legacyBlock.items} />
           </div>
-        </div>
-      </section>
+      </Section>
 
-      <section id="contacts" className="section-spacing pt-0">
-        <div className="section-shell">
+      <Section id="contacts" spacing="cta">
           <ContactBlock contacts={contacts} />
-        </div>
-      </section>
+      </Section>
     </main>
   );
 }

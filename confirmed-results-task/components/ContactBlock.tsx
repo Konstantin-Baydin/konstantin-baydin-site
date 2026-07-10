@@ -14,7 +14,7 @@ export function ContactBlock({ contacts }: { contacts: ContactData }) {
   return (
     <div className="surface-card grid gap-8 p-6 md:p-8 lg:grid-cols-[1fr_320px]">
       <div>
-        <h2 className="max-w-3xl text-3xl font-semibold text-ink md:text-4xl">
+        <h2 className="text-balance max-w-3xl text-display-2 font-semibold text-ink">
           {contacts.title}
         </h2>
         <div className="mt-8 grid gap-4 text-base text-muted md:grid-cols-3">

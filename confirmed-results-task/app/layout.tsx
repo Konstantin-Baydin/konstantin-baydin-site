@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { MotionProvider } from "@/components/MotionProvider";
 
 export const metadata: Metadata = {
   title: "Константин Байдин - руководитель коммерческого направления",
@@ -11,6 +12,10 @@ export const metadata: Metadata = {
       "Коммерческие системы роста через людей, процессы и аналитику.",
     type: "website",
     locale: "ru_RU",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
   icons: {
     icon: "/icon.svg",
@@ -24,7 +29,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru">
-      <body>{children}</body>
+      <body>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

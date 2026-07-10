@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { cardHover, fadeUp } from "@/lib/motion";
 
 type CaseCardProps = {
   title: string;
@@ -23,8 +24,8 @@ export function CaseCard({
 }: CaseCardProps) {
   return (
     <motion.article
-      whileHover={{ y: -2 }}
-      transition={{ duration: 0.18 }}
+      {...fadeUp}
+      whileHover={cardHover}
       className="surface-card flex h-full flex-col p-6 md:p-7"
     >
       <h3 className="text-xl font-semibold text-ink">{title}</h3>

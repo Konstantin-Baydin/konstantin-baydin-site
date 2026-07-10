@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/Button";
 import { ctaLinks } from "@/data/content";
+import { executiveEase } from "@/lib/motion";
 
 type NavItem = {
   label: string;
@@ -26,7 +27,7 @@ export function Header({ navItems }: { navItems: NavItem[] }) {
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-6">
       <div
         className={[
-          "mx-auto flex max-w-content items-center justify-between rounded-3xl border px-4 py-3 transition-all md:px-5",
+          "site-container flex items-center justify-between rounded-card border px-4 py-3 transition-all duration-250 ease-executive md:px-5",
           scrolled
             ? "border-line bg-white/92 shadow-executive backdrop-blur"
             : "border-white/60 bg-white/80 backdrop-blur",
@@ -36,7 +37,10 @@ export function Header({ navItems }: { navItems: NavItem[] }) {
           Константин Байдин
         </a>
 
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav
+          aria-label="Основная навигация"
+          className="hidden items-center gap-6 lg:flex"
+        >
           {navItems.map((item) => (
             <a
               key={item.href}
@@ -62,6 +66,8 @@ export function Header({ navItems }: { navItems: NavItem[] }) {
         <button
           type="button"
           aria-label="Открыть меню"
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
           onClick={() => setOpen((value) => !value)}
           className="flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-white text-ink lg:hidden"
         >
@@ -72,10 +78,12 @@ export function Header({ navItems }: { navItems: NavItem[] }) {
       <AnimatePresence>
         {open ? (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="mx-auto mt-3 max-w-content rounded-3xl border border-line bg-white p-4 shadow-executive lg:hidden"
+            transition={{ duration: 0.25, ease: executiveEase }}
+            className="site-container mt-3 rounded-card border border-line bg-white p-4 shadow-executive lg:hidden"
           >
             <div className="flex flex-col gap-3">
               {navItems.map((item) => (

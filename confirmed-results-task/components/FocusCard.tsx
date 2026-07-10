@@ -7,6 +7,7 @@ import {
   LineChart,
   Users,
 } from "lucide-react";
+import { cardHover, fadeUp } from "@/lib/motion";
 
 const iconMap = {
   users: Users,
@@ -25,8 +26,8 @@ export function FocusCard({ title, text, icon }: FocusCardProps) {
   const Icon = iconMap[icon];
   return (
     <motion.article
-      whileHover={{ y: -2 }}
-      transition={{ duration: 0.18 }}
+      {...fadeUp}
+      whileHover={cardHover}
       className="surface-card h-full p-6 md:p-7"
     >
       <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-soft text-accent">

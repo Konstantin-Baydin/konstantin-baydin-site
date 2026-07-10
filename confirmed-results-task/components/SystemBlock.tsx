@@ -8,6 +8,7 @@ import {
   Target,
   Users,
 } from "lucide-react";
+import { executiveEase, fadeUp } from "@/lib/motion";
 
 const iconMap = {
   users: Users,
@@ -46,10 +47,10 @@ export function SystemBlock({
             return (
               <div key={step.label}>
                 <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={fadeUp.initial}
+                  whileInView={fadeUp.whileInView}
                   viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.35, delay: index * 0.05 }}
+                  transition={{ duration: 0.45, delay: index * 0.05, ease: executiveEase }}
                   className="flex items-center gap-4 rounded-3xl border border-line bg-white px-5 py-4"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-accent">
